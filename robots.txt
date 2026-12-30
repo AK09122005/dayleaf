@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ak09122005.github.io/dayleaf/sitemap.xml

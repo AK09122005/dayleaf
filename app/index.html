@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dayleaf — Habit Tracker</title>
+  <meta name="description" content="Small habits, deep roots. Track habits, keep streaks, and see your rhythm — all offline, no account, no ads.">
+  <meta name="theme-color" content="#F5F1E7">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Inline icon sprite (no network requests, ever) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M5 19c-.6-7.5 4.4-13.2 14-14 .3 9.6-5 14.7-13 14.7"/>
+      <path d="M5 19c2.2-5 5.6-8.3 10.2-10.2"/>
+    </symbol>
+    <symbol id="i-today" viewBox="0 0 24 24">
+      <path d="M4 18.5h16"/>
+      <path d="M7.5 18.5a4.5 4.5 0 0 1 9 0"/>
+      <path d="M12 5v2.4M5.4 8.2l1.5 1.5M18.6 8.2l-1.5 1.5M2.8 13.5H4M20 13.5h1.2"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M5 20v-6M12 20V6M19 20V10"/>
+      <path d="M3 20h18"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="M4 7h9M19 7h1M4 17h1M11 17h9"/>
+      <circle cx="16" cy="7" r="2.2"/>
+      <circle cx="8" cy="17" r="2.2"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path d="M12 3c1 3.6 5.2 5.3 5.2 10.2a5.2 5.2 0 0 1-10.4 0c0-2 .9-3.5 2-4.6.2 1.8 1 2.8 1.9 3.3C11 9.2 10.4 6.2 12 3Z"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M6 9.5a6 6 0 0 1 12 0c0 4.7 1.8 5.8 1.8 5.8H4.2S6 14.2 6 9.5Z"/>
+      <path d="M10 19a2.2 2.2 0 0 0 4 0"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/>
+      <path d="M8 3v4M16 3v4M3.5 10h17"/>
+    </symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24">
+      <rect x="5" y="4.5" width="14" height="16" rx="3"/>
+      <path d="M9 4.5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8v.7M9 10h6M9 14h6M9 18h3"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <path d="M12 15.5V4M8 8l4-4 4 4"/>
+      <path d="M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 4v11.5M8 11.5l4 4 4-4"/>
+      <path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M12 15.5V4M8 8l4-4 4 4"/>
+      <path d="M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.8"/>
+      <path d="M15.5 5.5A2.5 2.5 0 0 0 13 3H6.5A2.5 2.5 0 0 0 4 5.5V13a2.5 2.5 0 0 0 2.5 2.5"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9.5 7V4.8A1.8 1.8 0 0 1 11.3 3h1.4a1.8 1.8 0 0 1 1.8 1.8V7M6.5 7l.9 11.7A2.4 2.4 0 0 0 9.8 21h4.4a2.4 2.4 0 0 0 2.4-2.3L17.5 7M10 11v6M14 11v6"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 6v5.2c0 4.5 2.9 7.8 7 9.8 4.1-2 7-5.3 7-9.8V6l-7-3Z"/>
+      <path d="m9 12 2.1 2.1L15.2 10"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M11 3c.7 4.5 2.5 6.3 7 7-4.5.7-6.3 2.5-7 7-.7-4.5-2.5-6.3-7-7 4.5-.7 6.3-2.5 7-7Z"/>
+      <path d="M19 15.5c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5Z"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10.5" width="14" height="10.5" rx="3"/>
+      <path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5M12 14.5v3"/>
+    </symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24">
+      <path d="m3 8 4.6 4L12 5l4.4 7L21 8l-2 10H5L3 8Z"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5.3l3.4 2"/>
+    </symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24">
+      <path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3 9"/>
+      <path d="M3 4v5h5"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M14 4h6v6M20 4l-9 9"/>
+      <path d="M18 14v4.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 4 18.5v-9A2.5 2.5 0 0 1 6.5 7H11"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4.5 20.5c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/>
+    </symbol>
+  </svg>
+
+  <div class="page-bg" aria-hidden="true">
+    <span class="bg-blob bg-blob-one"></span>
+    <span class="bg-blob bg-blob-two"></span>
+  </div>
+
+  <div id="app" class="app">
+    <main id="main" class="screen-wrap">
+      <section id="screen-today" class="screen" aria-label="Today"></section>
+      <section id="screen-insights" class="screen" aria-label="Insights" hidden></section>
+      <section id="screen-settings" class="screen" aria-label="Settings" hidden></section>
+    </main>
+
+    <button id="fab" class="fab" type="button" aria-label="Add a new habit" title="Add a habit">
+      <svg class="icon"><use href="#i-plus"/></svg>
+    </button>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item is-active" type="button" data-tab="today" aria-current="page">
+        <span class="nav-ico"><svg class="icon"><use href="#i-today"/></svg></span>
+        <span class="nav-label">Today</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="insights">
+        <span class="nav-ico"><svg class="icon"><use href="#i-chart"/></svg></span>
+        <span class="nav-label">Insights</span>
+      </button>
+      <button class="nav-item" type="button" data-tab="settings">
+        <span class="nav-ico"><svg class="icon"><use href="#i-settings"/></svg></span>
+        <span class="nav-label">Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="overlay-root"></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <script src="config.js"></script>
+  <script src="engine.js"></script>
+  <script src="licensing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
